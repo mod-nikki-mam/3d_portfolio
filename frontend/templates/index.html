@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}mod_nikki_mam &middot; welcome{% endblock %}
+
+{% block content %}
+  <section class="intro">
+    <h1>welcome to mod_nikki_mam's hangar</h1>
+    <p class="intro-note">
+      I'm a 3D generalist who models, rigs, animates, and textures in Blender,
+      in that order of comfort and speed. cool fighter jets are what pulled me
+      into 3D, and i lean on geometry nodes and other procedural techniques to
+      keep my workflow fast without cutting corners on quality.
+    </p>
+    <p class="intro-links">
+      I also code! heres some of my stuff:
+      <a href="https://github.com/mod-nikki-mam/" target="_blank" rel="noopener">github.com/mod-nikki-mam</a>
+    </p>
+  </section>
+
+  <section class="post-grid">
+  <h4>Some of my work:</h3>
+    {% for post in posts %}
+      <article class="post-card">
+        <div class="post-body">
+          <h2 class="post-title">{{ post.title.replace('_', ' ') }}</h2>
+          <p class="post-description">{{ post.description }}</p>
+        </div>
+        <div class="post-carousel" data-carousel>
+          <div class="post-carousel-track">
+            {% for thumb in post.thumbnails %}
+              <img class="post-thumb" src="{{ thumb }}" alt="{{ post.title }}">
+            {% endfor %}
+          </div>
+
+          {% if post.thumbnails|length > 1 %}
+            <button class="carousel-btn carousel-prev" type="button" aria-label="previous image">&lsaquo;</button>
+            <button class="carousel-btn carousel-next" type="button" aria-label="next image">&rsaquo;</button>
+            <div class="carousel-dots">
+              {% for thumb in post.thumbnails %}
+                <span class="carousel-dot{% if loop.first %} active{% endif %}"></span>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+      </article>
+    {% endfor %}
+  </section>
+
+  <script>
+    document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+      const track = carousel.querySelector(".post-carousel-track");
+      const dots = carousel.querySelectorAll(".carousel-dot");
+      const prevBtn = carousel.querySelector(".carousel-prev");
+      const nextBtn = carousel.querySelector(".carousel-next");
+      let index = 0;
+
+      function goTo(i) {
+        index = (i + track.children.length) % track.children.length;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach((dot, d) => dot.classList.toggle("active", d === index));
+      }
+
+      prevBtn?.addEventListener("click", (e) => {
+        e.preventDefault();
+        goTo(index - 1);
+      });
+      nextBtn?.addEventListener("click", (e) => {
+        e.preventDefault();
+        goTo(index + 1);
+      });
+    });
+  </script>
+{% endblock %}
