@@ -11,6 +11,7 @@ pkgs.mkShell {
         pydantic
         jinja2
         python-multipart
+        markdown
       ]
     ))
   ];

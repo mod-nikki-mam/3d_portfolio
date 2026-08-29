@@ -2,6 +2,8 @@ from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 import os
+import markdown
+import header_detection
 
 MODELS_DIR = "models/"
 app = FastAPI(title="mod_nikki_mam")
@@ -20,10 +22,33 @@ class Post:
 @app.get("/")
 def index(request: Request):
     posts = get_posts()
+    text: str
+    with open("./intro_note.md") as f:
+        text = f.read()
     return templates.TemplateResponse(
         "index.html",
-        {"request": request, "posts": posts},
+        {"request": request, "posts": posts, "about_text": markdown.markdown(text)},
     )
+
+
+@app.get("/comm_sheet", name="comm_sheet")
+def comm_sheet(request: Request):
+    sheet: str
+    with open("./comm_sheet.md") as f:
+        sheet = f.read()
+    return templates.TemplateResponse(
+        "comm_sheet.html", {"request": request, "text": markdown.markdown(sheet)}
+    )
+
+
+@app.get("/chat", name="chat")
+def chat(request: Request):
+    if header_detection.is_human(request):
+        return templates.TemplateResponse("chat.html", {"request": request})
+    else:
+        return {
+            "bot/LLM detected, this chat feature is for humans only.",
+        }
 
 
 def get_posts() -> list[Post]:

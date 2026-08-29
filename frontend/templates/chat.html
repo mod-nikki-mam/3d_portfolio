@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}mod_nikki_mam &middot; chat{% endblock %}
+
+{% block content %}
+<section class="chat-page">
+  <h1>chat with me</h1>
+  <p class="chat-note">
+    drop a message below; i'll reply here when i'm back at my desk.
+  </p>
+
+  <div id="tawk-chat-frame"></div>
+</section>
+
+<script type="text/javascript">
+  var Tawk_API = Tawk_API || {};
+  Tawk_API.embedded = "tawk-chat-frame";
+  var Tawk_LoadStart = new Date();
+  (function () {
+    var s1 = document.createElement("script"),
+      s0 = document.getElementsByTagName("script")[0];
+    s1.async = true;
+    s1.src = "https://embed.tawk.to/YOUR_PROPERTY_ID/YOUR_WIDGET_ID";
+    s1.charset = "UTF-8";
+    s1.setAttribute("crossorigin", "*");
+    s0.parentNode.insertBefore(s1, s0);
+  })();
+</script>
+{% endblock %}

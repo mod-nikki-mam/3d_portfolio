@@ -4,21 +4,14 @@
 
 {% block content %}
   <section class="intro">
-    <h1>welcome to mod_nikki_mam's hangar</h1>
+    <h1>Nikki; 3D generalist</h1>
     <p class="intro-note">
-      I'm a 3D generalist who models, rigs, animates, and textures in Blender,
-      in that order of comfort and speed. cool fighter jets are what pulled me
-      into 3D, and i lean on geometry nodes and other procedural techniques to
-      keep my workflow fast without cutting corners on quality.
+    {{about_text | safe}}
     </p>
-    <p class="intro-links">
-      I also code! heres some of my stuff:
-      <a href="https://github.com/mod-nikki-mam/" target="_blank" rel="noopener">github.com/mod-nikki-mam</a>
     </p>
   </section>
 
   <section class="post-grid">
-  <h4>Some of my work:</h3>
     {% for post in posts %}
       <article class="post-card">
         <div class="post-body">
@@ -28,7 +21,7 @@
         <div class="post-carousel" data-carousel>
           <div class="post-carousel-track">
             {% for thumb in post.thumbnails %}
-              <img class="post-thumb" src="{{ thumb }}" alt="{{ post.title }}">
+            <img class="post-thumb" src="{{ thumb }}" alt="{{ post.title }}" data-fullscreen>
             {% endfor %}
           </div>
 
@@ -47,7 +40,24 @@
     {% endfor %}
   </section>
 
+  <div class="fullscreen-overlay" id="fullscreen-overlay">
+    <img id="fullscreen-image" src="" alt="">
+  </div>
   <script>
+    const overlay = document.getElementById('fullscreen-overlay');
+    const overlayImg = document.getElementById('fullscreen-image');
+
+    document.querySelectorAll('[data-fullscreen]').forEach(img => {
+      img.addEventListener('click', () => {
+        overlayImg.src = img.src;
+        overlayImg.alt = img.alt;
+        overlay.classList.add('active');
+      });
+    });
+
+    overlay.addEventListener('click', () => {
+      overlay.classList.remove('active');
+    });
     document.querySelectorAll("[data-carousel]").forEach((carousel) => {
       const track = carousel.querySelector(".post-carousel-track");
       const dots = carousel.querySelectorAll(".carousel-dot");
