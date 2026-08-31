@@ -1,44 +1,61 @@
+<!-- frontend/templates/index.html -->
 {% extends "base.html" %}
 
 {% block title %}mod_nikki_mam &middot; welcome{% endblock %}
 
 {% block content %}
-  <section class="intro">
-    <h1>Nikki; 3D generalist</h1>
-    <p class="intro-note">
-    {{about_text | safe}}
-    </p>
-    </p>
-  </section>
+  <div class="page-layout">
+    <nav class="sidebar" aria-label="section navigation">
+      <a class="sidebar-link" href="#about">about</a>
+      <hr class="sidebar-divider">
+      {% for post_type in post_types %}
+        <a class="sidebar-link" href="#{{ post_type }}">{{ post_type.replace('_', ' ') }}</a>
+      {% endfor %}
+    </nav>
 
-  <section class="post-grid">
-    {% for post in posts %}
-      <article class="post-card">
-        <div class="post-body">
-          <h2 class="post-title">{{ post.title.replace('_', ' ') }}</h2>
-          <p class="post-description">{{ post.description }}</p>
-        </div>
-        <div class="post-carousel" data-carousel>
-          <div class="post-carousel-track">
-            {% for thumb in post.thumbnails %}
-            <img class="post-thumb" src="{{ thumb }}" alt="{{ post.title }}" data-fullscreen>
+    <div class="page-content">
+      <section id="about" class="intro">
+        <h1>Nikki; 3D Artist</h1>
+        <p class="intro-note">
+        {{about_text | safe}}
+        </p>
+      </section>
+
+      {% for post_type, type_posts in posts.items() %}
+        <section id="{{ post_type }}" class="post-section">
+          <h2 class="section-title">{{ post_type.replace('_', ' ') }}</h2>
+
+          <div class="post-grid">
+            {% for post in type_posts %}
+              <article class="post-card">
+                <div class="post-body">
+                  <h2 class="post-title">{{ post.title.replace('_', ' ') }}</h2>
+                  <p class="post-description">{{ post.description }}</p>
+                </div>
+                <div class="post-carousel" data-carousel>
+                  <div class="post-carousel-track">
+                    {% for thumb in post.thumbnails %}
+                    <img class="post-thumb" src="{{ thumb }}" alt="{{ post.title }}" data-fullscreen>
+                    {% endfor %}
+                  </div>
+
+                  {% if post.thumbnails|length > 1 %}
+                    <button class="carousel-btn carousel-prev" type="button" aria-label="previous image">&lsaquo;</button>
+                    <button class="carousel-btn carousel-next" type="button" aria-label="next image">&rsaquo;</button>
+                    <div class="carousel-dots">
+                      {% for thumb in post.thumbnails %}
+                        <span class="carousel-dot{% if loop.first %} active{% endif %}"></span>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </article>
             {% endfor %}
           </div>
-
-          {% if post.thumbnails|length > 1 %}
-            <button class="carousel-btn carousel-prev" type="button" aria-label="previous image">&lsaquo;</button>
-            <button class="carousel-btn carousel-next" type="button" aria-label="next image">&rsaquo;</button>
-            <div class="carousel-dots">
-              {% for thumb in post.thumbnails %}
-                <span class="carousel-dot{% if loop.first %} active{% endif %}"></span>
-              {% endfor %}
-            </div>
-          {% endif %}
-        </div>
-
-      </article>
-    {% endfor %}
-  </section>
+        </section>
+      {% endfor %}
+    </div>
+  </div>
 
   <div class="fullscreen-overlay" id="fullscreen-overlay">
     <img id="fullscreen-image" src="" alt="">

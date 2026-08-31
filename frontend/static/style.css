@@ -1,9 +1,9 @@
 :root {
   --color-bg: #16141c;
   --color-bg-raised: #201d29;
-  --color-pink: #ffb8d9;
+  --color-pink: #b75295;
   --color-pink-strong: #ff8fc0;
-  --color-blue: #9fd0f5;
+  --color-blue: #2ec4b6;
   --color-blue-strong: #6fb6ec;
   --color-ink: #f2eef7;
   --color-border: #3a3548;
@@ -53,12 +53,12 @@ a {
 /* header */
 
 .site-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   padding: 24px 32px;
   background: var(--color-bg-raised);
   border-bottom: 3px solid var(--color-pink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .site-header-links {
@@ -86,6 +86,50 @@ a {
   font-weight: bold;
   letter-spacing: 0.02em;
   color: var(--color-pink);
+}
+
+.chat-icon-link {
+  color: var(--color-ink);
+  display: flex;
+  align-items: center;
+}
+
+.chat-icon-link:hover {
+  color: var(--color-pink-strong);
+}
+
+.chat-icon-link:focus-visible {
+  outline: 3px solid var(--color-blue-strong);
+  outline-offset: 2px;
+}
+
+/* chat page */
+
+.chat-page {
+  max-width: 700px;
+  margin: 48px auto 64px;
+  padding: 10px 24px;
+}
+
+.chat-page h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--color-pink);
+  align: center;
+}
+
+.chat-note {
+  margin-bottom: 24px;
+  color: var(--color-ink);
+}
+
+#tawk-chat-frame {
+  width: 100%;
+  height: 560px;
+  border: 3px solid var(--color-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--color-bg-raised);
 }
 
 /* intro */
@@ -335,4 +379,115 @@ a {
   border: none;
   border-top: 2px solid var(--color-border);
   margin: 2em 0;
+}
+
+/* sidebar layout */
+
+.page-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.sidebar {
+  flex: 0 0 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px 20px;
+  margin-top: 48px;
+  background: var(--color-bg-raised);
+  border: 3px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.sidebar-link {
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  color: var(--color-ink);
+}
+
+.sidebar-link:hover {
+  background: var(--color-border);
+  color: var(--color-pink);
+}
+
+.sidebar-link:focus-visible {
+  outline: 3px solid var(--color-blue-strong);
+  outline-offset: 2px;
+}
+
+.sidebar-divider {
+  height: 2px;
+  background: var(--color-border);
+  margin: 10px 4px;
+  border: none;
+}
+
+.page-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* section titles */
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--color-blue);
+  margin: 0 0 20px;
+  padding-top: 8px;
+  scroll-margin-top: 24px;
+}
+
+.post-section {
+  margin-bottom: 56px;
+}
+
+/* intro adjustments for sidebar layout */
+
+.intro {
+  max-width: none;
+  margin: 48px 0 32px;
+  padding: 0;
+  text-align: left;
+  scroll-margin-top: 24px;
+}
+
+.intro h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  margin-bottom: 16px;
+  color: var(--color-pink);
+}
+
+/* post grid now sits inside page-content, no longer full-page centered */
+
+.post-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* stack sidebar above content on narrow screens */
+
+@media (max-width: 720px) {
+  .page-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-top: 24px;
+  }
 }
